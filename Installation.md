@@ -4,7 +4,7 @@ CactusPlot is a single program, `cactusplot`. It needs no other software: on Win
 in the Linux AppImage, everything it needs is bundled. The `.deb` and `.rpm` packages use the Qt 6
 libraries that your distribution provides.
 
-Ready-made packages are on the [Releases page](https://github.com/StochasticCactus/CactusPlot/releases).
+Check for packages on the [Releases page](https://github.com/StochasticCactus/CactusPlot/releases).
 
 ## Windows 10 and 11
 
@@ -35,6 +35,24 @@ To use the command line on a Mac, call the program inside the bundle, for exampl
 ```bash
 /Applications/CactusPlot.app/Contents/MacOS/CactusPlot -hardcopy data.dat -o figure.pdf
 ```
+
+### Terminal launcher for a macOS source install
+
+After installing to `~/Applications`, run the following from the repository root.
+This replaces a previous symlink without writing through it to the app executable.
+
+```bash
+mkdir -p "$HOME/.local/bin"
+if [ -L "$HOME/.local/bin/cactusplot" ]; then unlink "$HOME/.local/bin/cactusplot"; fi
+install -m 755 packaging/macos/cactusplot "$HOME/.local/bin/cactusplot"
+export PATH="$HOME/.local/bin:$PATH"
+cactusplot --version
+```
+
+Add the export line to `~/.zshrc` if needed. For a system-wide app, also set
+`export CACTUSPLOT_APP=/Applications/CactusPlot.app`. The launcher uses the bundled
+Cocoa plugin first and checks Homebrew Qt if it is missing. Its Qt settings apply
+only to CactusPlot.
 
 ## Linux
 
@@ -69,7 +87,7 @@ The `.deb` needs Qt 6.4 or newer. That means Ubuntu 24.04, Debian 12, Linux Mint
 and later. On older releases, use the AppImage.
 
 ```bash
-sudo apt install ./cactusplot_<version>_amd64.deb
+sudo apt install ./cactusplot_*_amd64.deb
 ```
 
 Each build's package has its own version (for example `0.9.0-15`), so installing a newer one
@@ -82,19 +100,20 @@ commands: `cactusplot` and `cactusbat` (the batch version, like `gracebat`). Rem
 ### Fedora, openSUSE (`.rpm`)
 
 ```bash
-sudo dnf install ./cactusplot-<version>.x86_64.rpm
+sudo dnf install ./cactusplot-*.x86_64.rpm
 ```
 
 ### Arch Linux and Manjaro
 
 A `PKGBUILD` is in `packaging/arch/`:
 
+From the root of your local checkout, run
+
 ```bash
-git clone https://github.com/StochasticCactus/CactusGui.git
+cd packaging/arch && makepkg -si
 ```
-```bash
-cd CactusGui/packaging/arch && makepkg -si
-```
+
+This builds the checked-out branch.
 
 ### Flatpak
 
@@ -107,6 +126,11 @@ If there is no package for your system, building takes a few minutes. See
 [Development](Development#building).
 
 ## Checking the installation
+
+On macOS, use the executable inside the app bundle. For a source install, run
+`"$HOME/Applications/CactusPlot.app/Contents/MacOS/CactusPlot" -version`.
+
+On Linux with a system package, run
 
 ```bash
 cactusplot -version

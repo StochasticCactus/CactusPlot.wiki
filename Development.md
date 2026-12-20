@@ -14,7 +14,7 @@ Nothing else: no Boost, no QML, no QtCharts. Fonts and colour tables are in the 
 
 ```bash
 # Ubuntu 24.04, Debian 12, Mint 22, Pop!_OS 24.04
-sudo apt install build-essential cmake ninja-build git qt6-base-dev qt6-svg-dev libgl1-mesa-dev
+sudo apt install build-essential cmake ninja-build git qt6-base-dev qt6-svg-dev qt6-qpa-plugins libgl1-mesa-dev
 ```
 ```bash
 # Fedora
@@ -28,10 +28,10 @@ sudo pacman -S base-devel cmake ninja git qt6-base qt6-svg
 Then:
 
 ```bash
-git clone https://github.com/StochasticCactus/CactusGui.git
+git clone https://github.com/StochasticCactus/CactusPlot.git
 ```
 ```bash
-cd CactusGui && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cd CactusPlot && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 ```
 ```bash
 cmake --build build
@@ -45,18 +45,18 @@ the `cactusbat` link.
 
 ### macOS
 
+From the checkout root, with Homebrew and the Xcode command line tools installed, run
+
 ```bash
 brew install cmake ninja qt
-```
-```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt)"
-```
-```bash
-cmake --build build && open build/src/CactusPlot.app
+cmake --build build
+ctest --test-dir build --output-on-failure
+cmake --install build --prefix "$HOME/Applications"
+open "$HOME/Applications/CactusPlot.app"
 ```
 
-`cmake --install build --prefix dist` runs `macdeployqt` and produces a self-contained `CactusPlot.app`;
-`cpack` makes a `.dmg`.
+The install step deploys Qt into the app bundle. To stage the app elsewhere, change the install prefix.
 
 ### Windows
 
@@ -176,7 +176,7 @@ The main design choices:
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome at
-<https://github.com/StochasticCactus/CactusGui>.
+<https://github.com/StochasticCactus/CactusPlot>.
 
 - Keep changes focused, and add a test when you fix a bug or add a feature (the existing tests show
   how to drive the interpreter, the renderer and the GUI).
